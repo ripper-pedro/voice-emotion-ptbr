@@ -17,6 +17,7 @@ from voice_emotion.config import (
     AudioConfig,
     EMOTION_COLORS,
     EMOTION_LABELS,
+    PROJECT_ROOT,
 )
 from voice_emotion.models.factory import MODEL_METADATA, build_model
 
@@ -203,22 +204,45 @@ class EmotionInferenceEngine:
         }
 
     def pick_random_sample(self, emotion: str | None = None) -> dict[str, object]:
-        """Return a random audio file record from the local dataset for quick live testing."""
-        if self.manifest_df is None or self.manifest_df.empty:
-            raise FileNotFoundError("Manifest not available.")
-        pool = self.manifest_df
-        if emotion and emotion in set(pool["emotion"]):
-            pool = pool[pool["emotion"] == emotion]
-        row = pool.iloc[random.randrange(len(pool))]
-        path = Path(str(row["path"]))
-        if not path.exists():
-            raise FileNotFoundError(f"Sample audio file not found: {path}")
-        emo = str(row["emotion"])
-        return {
-            "path": path,
-            "filename": path.name,
-            "corpus": str(row["corpus"]),
-            "speaker_id": str(row["speaker_id"]),
-            "emotion": emo,
-            "label": EMOTION_LABELS.get(emo, emo.title()),
-        }
+        """Return a random audio clip from the local dataset or bundled samples/ fallback."""
+        # 1. Try local full corpus manifest when available on disk
+        if self.manifest_df is not None and not self.manifest_df.empty:
+            pool = self.manifest_df
+            if emotion and emotion in set(pool["emotion"]):
+                pool = pool[pool["emotion"] == emotion]
+            row = pool.iloc[random.randrange(len(pool))]
+            path = Path(str(row["path"]))
+            if path.exists():
+                emo = str(row["emotion"])
+                return {
+                    "path": path,
+                    "filename": path.name,
+                    "corpus": str(row["corpus"]),
+                    "speaker_id": str(row["speaker_id"]),
+                    "emotion": emo,
+                    "label": EMOTION_LABELS.get(emo, emo.title()),
+                }
+
+        # 2. Fallback to lightweight bundled samples/ (for cloud Docker deployment)
+        samples_dir = PROJECT_ROOT / "samples"
+        meta_file = samples_dir / "samples.json"
+        if meta_file.exists():
+            items = json.loads(meta_file.read_text(encoding="utf-8"))
+            if emotion:
+                filtered = [i for i in items if i.get("emotion") == emotion]
+                if filtered:
+                    items = filtered
+            if items:
+                chosen = random.choice(items)
+                path = samples_dir / str(chosen["filename"])
+                if path.exists():
+                    return {
+                        "path": path,
+                        "filename": str(chosen["filename"]),
+                        "corpus": str(chosen.get("corpus", "emouerj")),
+                        "speaker_id": str(chosen.get("speaker_id", "sample")),
+                        "emotion": str(chosen["emotion"]),
+                        "label": str(chosen.get("label", EMOTION_LABELS.get(str(chosen["emotion"]), ""))),
+                    }
+
+        raise FileNotFoundError("No sample audio files available.")

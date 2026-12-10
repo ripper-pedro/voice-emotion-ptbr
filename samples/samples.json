@@ -1,0 +1,30 @@
+[
+  {
+    "filename": "m01a01.wav",
+    "corpus": "emouerj",
+    "speaker_id": "emouerj_m01",
+    "emotion": "anger",
+    "label": "Anger"
+  },
+  {
+    "filename": "m01h01.wav",
+    "corpus": "emouerj",
+    "speaker_id": "emouerj_m01",
+    "emotion": "happiness",
+    "label": "Happiness"
+  },
+  {
+    "filename": "m01s01.wav",
+    "corpus": "emouerj",
+    "speaker_id": "emouerj_m01",
+    "emotion": "sadness",
+    "label": "Sadness"
+  },
+  {
+    "filename": "m01n01.wav",
+    "corpus": "emouerj",
+    "speaker_id": "emouerj_m01",
+    "emotion": "neutral",
+    "label": "Neutral"
+  }
+]
