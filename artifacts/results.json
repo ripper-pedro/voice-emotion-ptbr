@@ -1,0 +1,1369 @@
+{
+  "dataset_mode": "emouerj",
+  "corpora": {
+    "emouerj": 377
+  },
+  "total_clips": 377,
+  "total_speakers": 8,
+  "speakers": [
+    "emouerj_m01",
+    "emouerj_m02",
+    "emouerj_m03",
+    "emouerj_m04",
+    "emouerj_w01",
+    "emouerj_w02",
+    "emouerj_w03",
+    "emouerj_w04"
+  ],
+  "class_names": [
+    "anger",
+    "happiness",
+    "sadness",
+    "neutral"
+  ],
+  "class_counts": {
+    "sadness": 100,
+    "anger": 94,
+    "neutral": 92,
+    "happiness": 91
+  },
+  "n_folds": 4,
+  "evaluation_protocol": "Leave-Speakers-Out Cross-Validation (zero speaker overlap)",
+  "device": "cuda",
+  "best_model": "dilated_cnn",
+  "models": {
+    "scratch_cnn": {
+      "model_name": "scratch_cnn",
+      "display_name": "Scratch CNN",
+      "subtitle": "4-block 2D CNN trained from scratch (32→64→128→256)",
+      "family": "CNN from scratch",
+      "description": "Course Model 1 architecture: 4 blocks of [2× Conv 3×3 + BN + ReLU + MaxPool 2×2], Global Average Pooling, Dropout, and linear classifier (~1.17M parameters).",
+      "params": {
+        "total": 1173668,
+        "trainable": 1173668
+      },
+      "elapsed_sec": 92.8,
+      "oof_metrics": {
+        "uar": 0.7686,
+        "uar_pct": 76.86,
+        "accuracy": 0.7692,
+        "accuracy_pct": 76.92,
+        "macro_f1": 0.7658,
+        "macro_f1_pct": 76.58,
+        "chance_pct": 25.0,
+        "per_class_recall": {
+          "anger": 61.7,
+          "happiness": 86.81,
+          "sadness": 85.0,
+          "neutral": 73.91
+        },
+        "confusion_matrix_raw": [
+          [
+            58,
+            24,
+            2,
+            10
+          ],
+          [
+            8,
+            79,
+            2,
+            2
+          ],
+          [
+            2,
+            3,
+            85,
+            10
+          ],
+          [
+            5,
+            9,
+            10,
+            68
+          ]
+        ],
+        "confusion_matrix_pct": [
+          [
+            61.7,
+            25.5,
+            2.1,
+            10.6
+          ],
+          [
+            8.8,
+            86.8,
+            2.2,
+            2.2
+          ],
+          [
+            2.0,
+            3.0,
+            85.0,
+            10.0
+          ],
+          [
+            5.4,
+            9.8,
+            10.9,
+            73.9
+          ]
+        ]
+      },
+      "fold_uar_mean_pct": 76.4,
+      "fold_uar_std_pct": 7.61,
+      "folds": [
+        {
+          "fold_idx": 0,
+          "val_speakers": [
+            "emouerj_m04",
+            "emouerj_w04"
+          ],
+          "n_train": 272,
+          "n_val": 105,
+          "best_epoch": 38,
+          "checkpoint": "scratch_cnn_fold0.pt",
+          "metrics": {
+            "uar": 0.7467,
+            "uar_pct": 74.67,
+            "accuracy": 0.7619,
+            "accuracy_pct": 76.19,
+            "macro_f1": 0.7457,
+            "macro_f1_pct": 74.57,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 73.08,
+              "happiness": 81.82,
+              "sadness": 83.78,
+              "neutral": 60.0
+            },
+            "confusion_matrix_raw": [
+              [
+                19,
+                3,
+                0,
+                4
+              ],
+              [
+                2,
+                18,
+                1,
+                1
+              ],
+              [
+                2,
+                1,
+                31,
+                3
+              ],
+              [
+                5,
+                0,
+                3,
+                12
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                73.1,
+                11.5,
+                0.0,
+                15.4
+              ],
+              [
+                9.1,
+                81.8,
+                4.5,
+                4.5
+              ],
+              [
+                5.4,
+                2.7,
+                83.8,
+                8.1
+              ],
+              [
+                25.0,
+                0.0,
+                15.0,
+                60.0
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 1,
+          "val_speakers": [
+            "emouerj_m03",
+            "emouerj_w03"
+          ],
+          "n_train": 290,
+          "n_val": 87,
+          "best_epoch": 49,
+          "checkpoint": "scratch_cnn_fold1.pt",
+          "metrics": {
+            "uar": 0.8282,
+            "uar_pct": 82.82,
+            "accuracy": 0.8276,
+            "accuracy_pct": 82.76,
+            "macro_f1": 0.8286,
+            "macro_f1_pct": 82.86,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 76.19,
+              "happiness": 86.36,
+              "sadness": 90.48,
+              "neutral": 78.26
+            },
+            "confusion_matrix_raw": [
+              [
+                16,
+                3,
+                1,
+                1
+              ],
+              [
+                1,
+                19,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                19,
+                2
+              ],
+              [
+                0,
+                0,
+                5,
+                18
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                76.2,
+                14.3,
+                4.8,
+                4.8
+              ],
+              [
+                4.5,
+                86.4,
+                4.5,
+                4.5
+              ],
+              [
+                0.0,
+                0.0,
+                90.5,
+                9.5
+              ],
+              [
+                0.0,
+                0.0,
+                21.7,
+                78.3
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 2,
+          "val_speakers": [
+            "emouerj_m01",
+            "emouerj_w02"
+          ],
+          "n_train": 275,
+          "n_val": 102,
+          "best_epoch": 16,
+          "checkpoint": "scratch_cnn_fold2.pt",
+          "metrics": {
+            "uar": 0.8345,
+            "uar_pct": 83.45,
+            "accuracy": 0.8333,
+            "accuracy_pct": 83.33,
+            "macro_f1": 0.8336,
+            "macro_f1_pct": 83.36,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 66.67,
+              "happiness": 88.89,
+              "sadness": 78.26,
+              "neutral": 100.0
+            },
+            "confusion_matrix_raw": [
+              [
+                18,
+                6,
+                0,
+                3
+              ],
+              [
+                3,
+                24,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                18,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                25
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                66.7,
+                22.2,
+                0.0,
+                11.1
+              ],
+              [
+                11.1,
+                88.9,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.7,
+                78.3,
+                13.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                100.0
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 3,
+          "val_speakers": [
+            "emouerj_m02",
+            "emouerj_w01"
+          ],
+          "n_train": 294,
+          "n_val": 83,
+          "best_epoch": 13,
+          "checkpoint": "scratch_cnn_fold3.pt",
+          "metrics": {
+            "uar": 0.6466,
+            "uar_pct": 64.66,
+            "accuracy": 0.6386,
+            "accuracy_pct": 63.86,
+            "macro_f1": 0.6216,
+            "macro_f1_pct": 62.16,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 25.0,
+              "happiness": 90.0,
+              "sadness": 89.47,
+              "neutral": 54.17
+            },
+            "confusion_matrix_raw": [
+              [
+                5,
+                12,
+                1,
+                2
+              ],
+              [
+                2,
+                18,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                17,
+                2
+              ],
+              [
+                0,
+                9,
+                2,
+                13
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                25.0,
+                60.0,
+                5.0,
+                10.0
+              ],
+              [
+                10.0,
+                90.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                89.5,
+                10.5
+              ],
+              [
+                0.0,
+                37.5,
+                8.3,
+                54.2
+              ]
+            ]
+          }
+        }
+      ],
+      "confusion_plot": "confusion_scratch_cnn.png"
+    },
+    "transfer_resnet18": {
+      "model_name": "transfer_resnet18",
+      "display_name": "ResNet-18 (Transfer)",
+      "subtitle": "ImageNet-pretrained ResNet-18 (3-channel spectrogram, layer4 + FC fine-tuned)",
+      "family": "Transfer learning CNN",
+      "description": "Course Model 2 architecture: ResNet-18 pretrained on ImageNet (11.18M parameters) with frozen early blocks (stem + layer1–3) and fine-tuned layer4 + classifier head.",
+      "params": {
+        "total": 11178564,
+        "trainable": 8395780
+      },
+      "elapsed_sec": 52.1,
+      "oof_metrics": {
+        "uar": 0.7139,
+        "uar_pct": 71.39,
+        "accuracy": 0.7162,
+        "accuracy_pct": 71.62,
+        "macro_f1": 0.7099,
+        "macro_f1_pct": 70.99,
+        "chance_pct": 25.0,
+        "per_class_recall": {
+          "anger": 54.26,
+          "happiness": 68.13,
+          "sadness": 86.0,
+          "neutral": 77.17
+        },
+        "confusion_matrix_raw": [
+          [
+            51,
+            26,
+            6,
+            11
+          ],
+          [
+            13,
+            62,
+            7,
+            9
+          ],
+          [
+            0,
+            2,
+            86,
+            12
+          ],
+          [
+            3,
+            5,
+            13,
+            71
+          ]
+        ],
+        "confusion_matrix_pct": [
+          [
+            54.3,
+            27.7,
+            6.4,
+            11.7
+          ],
+          [
+            14.3,
+            68.1,
+            7.7,
+            9.9
+          ],
+          [
+            0.0,
+            2.0,
+            86.0,
+            12.0
+          ],
+          [
+            3.3,
+            5.4,
+            14.1,
+            77.2
+          ]
+        ]
+      },
+      "fold_uar_mean_pct": 70.74,
+      "fold_uar_std_pct": 5.17,
+      "folds": [
+        {
+          "fold_idx": 0,
+          "val_speakers": [
+            "emouerj_m04",
+            "emouerj_w04"
+          ],
+          "n_train": 272,
+          "n_val": 105,
+          "best_epoch": 12,
+          "checkpoint": "transfer_resnet18_fold0.pt",
+          "metrics": {
+            "uar": 0.6728,
+            "uar_pct": 67.28,
+            "accuracy": 0.7048,
+            "accuracy_pct": 70.48,
+            "macro_f1": 0.6764,
+            "macro_f1_pct": 67.64,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 73.08,
+              "happiness": 54.55,
+              "sadness": 86.49,
+              "neutral": 55.0
+            },
+            "confusion_matrix_raw": [
+              [
+                19,
+                5,
+                2,
+                0
+              ],
+              [
+                5,
+                12,
+                1,
+                4
+              ],
+              [
+                0,
+                1,
+                32,
+                4
+              ],
+              [
+                0,
+                2,
+                7,
+                11
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                73.1,
+                19.2,
+                7.7,
+                0.0
+              ],
+              [
+                22.7,
+                54.5,
+                4.5,
+                18.2
+              ],
+              [
+                0.0,
+                2.7,
+                86.5,
+                10.8
+              ],
+              [
+                0.0,
+                10.0,
+                35.0,
+                55.0
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 1,
+          "val_speakers": [
+            "emouerj_m03",
+            "emouerj_w03"
+          ],
+          "n_train": 290,
+          "n_val": 87,
+          "best_epoch": 19,
+          "checkpoint": "transfer_resnet18_fold1.pt",
+          "metrics": {
+            "uar": 0.6995,
+            "uar_pct": 69.95,
+            "accuracy": 0.7011,
+            "accuracy_pct": 70.11,
+            "macro_f1": 0.7071,
+            "macro_f1_pct": 70.71,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 66.67,
+              "happiness": 59.09,
+              "sadness": 71.43,
+              "neutral": 82.61
+            },
+            "confusion_matrix_raw": [
+              [
+                14,
+                1,
+                1,
+                5
+              ],
+              [
+                3,
+                13,
+                1,
+                5
+              ],
+              [
+                0,
+                0,
+                15,
+                6
+              ],
+              [
+                0,
+                0,
+                4,
+                19
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                66.7,
+                4.8,
+                4.8,
+                23.8
+              ],
+              [
+                13.6,
+                59.1,
+                4.5,
+                22.7
+              ],
+              [
+                0.0,
+                0.0,
+                71.4,
+                28.6
+              ],
+              [
+                0.0,
+                0.0,
+                17.4,
+                82.6
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 2,
+          "val_speakers": [
+            "emouerj_m01",
+            "emouerj_w02"
+          ],
+          "n_train": 275,
+          "n_val": 102,
+          "best_epoch": 13,
+          "checkpoint": "transfer_resnet18_fold2.pt",
+          "metrics": {
+            "uar": 0.7939,
+            "uar_pct": 79.39,
+            "accuracy": 0.7843,
+            "accuracy_pct": 78.43,
+            "macro_f1": 0.7814,
+            "macro_f1_pct": 78.14,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 33.33,
+              "happiness": 92.59,
+              "sadness": 95.65,
+              "neutral": 96.0
+            },
+            "confusion_matrix_raw": [
+              [
+                9,
+                18,
+                0,
+                0
+              ],
+              [
+                2,
+                25,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                22,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                24
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                33.3,
+                66.7,
+                0.0,
+                0.0
+              ],
+              [
+                7.4,
+                92.6,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                4.3,
+                95.7,
+                0.0
+              ],
+              [
+                0.0,
+                4.0,
+                0.0,
+                96.0
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 3,
+          "val_speakers": [
+            "emouerj_m02",
+            "emouerj_w01"
+          ],
+          "n_train": 294,
+          "n_val": 83,
+          "best_epoch": 11,
+          "checkpoint": "transfer_resnet18_fold3.pt",
+          "metrics": {
+            "uar": 0.6633,
+            "uar_pct": 66.33,
+            "accuracy": 0.6627,
+            "accuracy_pct": 66.27,
+            "macro_f1": 0.6535,
+            "macro_f1_pct": 65.35,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 45.0,
+              "happiness": 60.0,
+              "sadness": 89.47,
+              "neutral": 70.83
+            },
+            "confusion_matrix_raw": [
+              [
+                9,
+                2,
+                3,
+                6
+              ],
+              [
+                3,
+                12,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                17,
+                2
+              ],
+              [
+                3,
+                2,
+                2,
+                17
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                45.0,
+                10.0,
+                15.0,
+                30.0
+              ],
+              [
+                15.0,
+                60.0,
+                25.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                89.5,
+                10.5
+              ],
+              [
+                12.5,
+                8.3,
+                8.3,
+                70.8
+              ]
+            ]
+          }
+        }
+      ],
+      "confusion_plot": "confusion_transfer_resnet18.png"
+    },
+    "dilated_cnn": {
+      "model_name": "dilated_cnn",
+      "display_name": "Dilated CNN",
+      "subtitle": "Time-dilated convolutions 1-2-4-8-16-32 (~1.27 s context, no temporal pooling)",
+      "family": "Dilated CNN",
+      "description": "Course Model 3 architecture: 6 residual blocks with temporal dilation rates 1-2-4-8-16-32 reaching a 127-frame (~1.27 s) receptive field without shrinking temporal resolution.",
+      "params": {
+        "total": 1031812,
+        "trainable": 1031812
+      },
+      "elapsed_sec": 311.2,
+      "oof_metrics": {
+        "uar": 0.7869,
+        "uar_pct": 78.69,
+        "accuracy": 0.7878,
+        "accuracy_pct": 78.78,
+        "macro_f1": 0.7872,
+        "macro_f1_pct": 78.72,
+        "chance_pct": 25.0,
+        "per_class_recall": {
+          "anger": 74.47,
+          "happiness": 78.02,
+          "sadness": 84.0,
+          "neutral": 78.26
+        },
+        "confusion_matrix_raw": [
+          [
+            70,
+            17,
+            1,
+            6
+          ],
+          [
+            10,
+            71,
+            4,
+            6
+          ],
+          [
+            0,
+            3,
+            84,
+            13
+          ],
+          [
+            2,
+            8,
+            10,
+            72
+          ]
+        ],
+        "confusion_matrix_pct": [
+          [
+            74.5,
+            18.1,
+            1.1,
+            6.4
+          ],
+          [
+            11.0,
+            78.0,
+            4.4,
+            6.6
+          ],
+          [
+            0.0,
+            3.0,
+            84.0,
+            13.0
+          ],
+          [
+            2.2,
+            8.7,
+            10.9,
+            78.3
+          ]
+        ]
+      },
+      "fold_uar_mean_pct": 78.8,
+      "fold_uar_std_pct": 9.01,
+      "folds": [
+        {
+          "fold_idx": 0,
+          "val_speakers": [
+            "emouerj_m04",
+            "emouerj_w04"
+          ],
+          "n_train": 272,
+          "n_val": 105,
+          "best_epoch": 36,
+          "checkpoint": "dilated_cnn_fold0.pt",
+          "metrics": {
+            "uar": 0.7282,
+            "uar_pct": 72.82,
+            "accuracy": 0.7238,
+            "accuracy_pct": 72.38,
+            "macro_f1": 0.7189,
+            "macro_f1_pct": 71.89,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 84.62,
+              "happiness": 59.09,
+              "sadness": 67.57,
+              "neutral": 80.0
+            },
+            "confusion_matrix_raw": [
+              [
+                22,
+                4,
+                0,
+                0
+              ],
+              [
+                2,
+                13,
+                2,
+                5
+              ],
+              [
+                0,
+                1,
+                25,
+                11
+              ],
+              [
+                0,
+                1,
+                3,
+                16
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                84.6,
+                15.4,
+                0.0,
+                0.0
+              ],
+              [
+                9.1,
+                59.1,
+                9.1,
+                22.7
+              ],
+              [
+                0.0,
+                2.7,
+                67.6,
+                29.7
+              ],
+              [
+                0.0,
+                5.0,
+                15.0,
+                80.0
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 1,
+          "val_speakers": [
+            "emouerj_m03",
+            "emouerj_w03"
+          ],
+          "n_train": 290,
+          "n_val": 87,
+          "best_epoch": 55,
+          "checkpoint": "dilated_cnn_fold1.pt",
+          "metrics": {
+            "uar": 0.8303,
+            "uar_pct": 83.03,
+            "accuracy": 0.8276,
+            "accuracy_pct": 82.76,
+            "macro_f1": 0.8281,
+            "macro_f1_pct": 82.81,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 85.71,
+              "happiness": 77.27,
+              "sadness": 95.24,
+              "neutral": 73.91
+            },
+            "confusion_matrix_raw": [
+              [
+                18,
+                2,
+                1,
+                0
+              ],
+              [
+                3,
+                17,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                20,
+                1
+              ],
+              [
+                0,
+                0,
+                6,
+                17
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                85.7,
+                9.5,
+                4.8,
+                0.0
+              ],
+              [
+                13.6,
+                77.3,
+                4.5,
+                4.5
+              ],
+              [
+                0.0,
+                0.0,
+                95.2,
+                4.8
+              ],
+              [
+                0.0,
+                0.0,
+                26.1,
+                73.9
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 2,
+          "val_speakers": [
+            "emouerj_m01",
+            "emouerj_w02"
+          ],
+          "n_train": 275,
+          "n_val": 102,
+          "best_epoch": 39,
+          "checkpoint": "dilated_cnn_fold2.pt",
+          "metrics": {
+            "uar": 0.9127,
+            "uar_pct": 91.27,
+            "accuracy": 0.9118,
+            "accuracy_pct": 91.18,
+            "macro_f1": 0.9147,
+            "macro_f1_pct": 91.47,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 77.78,
+              "happiness": 100.0,
+              "sadness": 91.3,
+              "neutral": 96.0
+            },
+            "confusion_matrix_raw": [
+              [
+                21,
+                6,
+                0,
+                0
+              ],
+              [
+                0,
+                27,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                21,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                24
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                77.8,
+                22.2,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                8.7,
+                91.3,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                4.0,
+                96.0
+              ]
+            ]
+          }
+        },
+        {
+          "fold_idx": 3,
+          "val_speakers": [
+            "emouerj_m02",
+            "emouerj_w01"
+          ],
+          "n_train": 294,
+          "n_val": 83,
+          "best_epoch": 40,
+          "checkpoint": "dilated_cnn_fold3.pt",
+          "metrics": {
+            "uar": 0.6806,
+            "uar_pct": 68.06,
+            "accuracy": 0.6747,
+            "accuracy_pct": 67.47,
+            "macro_f1": 0.6771,
+            "macro_f1_pct": 67.71,
+            "chance_pct": 25.0,
+            "per_class_recall": {
+              "anger": 45.0,
+              "happiness": 70.0,
+              "sadness": 94.74,
+              "neutral": 62.5
+            },
+            "confusion_matrix_raw": [
+              [
+                9,
+                5,
+                0,
+                6
+              ],
+              [
+                5,
+                14,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                18,
+                1
+              ],
+              [
+                2,
+                7,
+                0,
+                15
+              ]
+            ],
+            "confusion_matrix_pct": [
+              [
+                45.0,
+                25.0,
+                0.0,
+                30.0
+              ],
+              [
+                25.0,
+                70.0,
+                5.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                94.7,
+                5.3
+              ],
+              [
+                8.3,
+                29.2,
+                0.0,
+                62.5
+              ]
+            ]
+          }
+        }
+      ],
+      "confusion_plot": "confusion_dilated_cnn.png"
+    }
+  },
+  "cross_dialect": {
+    "source_corpus": "emoUERJ (PT-BR)",
+    "target_corpus": "EmoProsodyPort (PT-PT)",
+    "citation": "Castro & Lima (2010), Behavior Research Methods · PORTULAN CLARIN (CC-BY-NC-ND)",
+    "total_clips": 228,
+    "sentences_clips": 122,
+    "pseudosentences_clips": 106,
+    "target_speakers": 2,
+    "class_names": [
+      "anger",
+      "happiness",
+      "sadness",
+      "neutral"
+    ],
+    "class_counts": {
+      "anger": 63,
+      "neutral": 60,
+      "sadness": 59,
+      "happiness": 46
+    },
+    "chance_pct": 25.0,
+    "best_model": "dilated_cnn",
+    "models": {
+      "scratch_cnn": {
+        "model_name": "scratch_cnn",
+        "display_name": "Scratch CNN",
+        "uar_pct": 64.19,
+        "sentences_uar_pct": 60.95,
+        "pseudosentences_uar_pct": 67.71,
+        "per_class_recall": {
+          "anger": 31.75,
+          "happiness": 97.83,
+          "sadness": 32.2,
+          "neutral": 95.0
+        },
+        "confusion_matrix_pct": [
+          [
+            31.7,
+            68.3,
+            0.0,
+            0.0
+          ],
+          [
+            2.2,
+            97.8,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            32.2,
+            67.8
+          ],
+          [
+            0.0,
+            1.7,
+            3.3,
+            95.0
+          ]
+        ],
+        "confusion_plot": "cross_confusion_scratch_cnn.png"
+      },
+      "transfer_resnet18": {
+        "model_name": "transfer_resnet18",
+        "display_name": "ResNet-18 (Transfer)",
+        "uar_pct": 57.35,
+        "sentences_uar_pct": 54.61,
+        "pseudosentences_uar_pct": 60.74,
+        "per_class_recall": {
+          "anger": 46.03,
+          "happiness": 82.61,
+          "sadness": 45.76,
+          "neutral": 55.0
+        },
+        "confusion_matrix_pct": [
+          [
+            46.0,
+            50.8,
+            0.0,
+            3.2
+          ],
+          [
+            17.4,
+            82.6,
+            0.0,
+            0.0
+          ],
+          [
+            1.7,
+            1.7,
+            45.8,
+            50.8
+          ],
+          [
+            8.3,
+            10.0,
+            26.7,
+            55.0
+          ]
+        ],
+        "confusion_plot": "cross_confusion_transfer_resnet18.png"
+      },
+      "dilated_cnn": {
+        "model_name": "dilated_cnn",
+        "display_name": "Dilated CNN",
+        "uar_pct": 66.65,
+        "sentences_uar_pct": 66.29,
+        "pseudosentences_uar_pct": 66.73,
+        "per_class_recall": {
+          "anger": 65.08,
+          "happiness": 91.3,
+          "sadness": 13.56,
+          "neutral": 96.67
+        },
+        "confusion_matrix_pct": [
+          [
+            65.1,
+            34.9,
+            0.0,
+            0.0
+          ],
+          [
+            8.7,
+            91.3,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            13.6,
+            86.4
+          ],
+          [
+            1.7,
+            1.7,
+            0.0,
+            96.7
+          ]
+        ],
+        "confusion_plot": "cross_confusion_dilated_cnn.png"
+      }
+    }
+  }
+}

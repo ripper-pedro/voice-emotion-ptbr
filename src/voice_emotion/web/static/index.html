@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Emotion Lab</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-left"></div>
+  <div class="bg-glow bg-glow-right"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Voice Emotion Lab</span>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="demo" role="tab">Live Demo</button>
+      <button class="nav-tab" data-tab="results" role="tab">Results &amp; About</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: LIVE DEMO -->
+    <section id="tab-demo" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-header">
+          <div>
+            <h1>Hear the emotion in a voice</h1>
+            <p class="subtitle">
+              Record a few seconds of Portuguese speech or upload an audio clip to compare all three CNNs side by side.
+            </p>
+          </div>
+        </div>
+
+        <!-- Live scrolling spectrogram canvas -->
+        <div class="live-spec-wrapper">
+          <div class="spec-y-axis">
+            <span>8 kHz</span>
+            <span>4 kHz</span>
+            <span>1 kHz</span>
+            <span>0 Hz</span>
+          </div>
+          <canvas id="live-spectrogram" width="920" height="190"></canvas>
+          <div id="live-overlay" class="live-overlay">
+            Press record and speak with feeling
+          </div>
+        </div>
+
+        <!-- Clean centered controls -->
+        <div class="controls-bar">
+          <button id="record-btn" class="record-btn" aria-label="Record audio">
+            <span class="record-ring"></span>
+            <span class="record-core"></span>
+          </button>
+          <div class="record-meta">
+            <div id="record-status" class="record-status">Ready to record</div>
+            <div id="record-timer" class="record-timer">00:00</div>
+          </div>
+          <div class="secondary-actions">
+            <label class="pill-btn" for="audio-upload">
+              Upload audio
+            </label>
+            <input id="audio-upload" type="file" accept="audio/*" hidden />
+            <button id="sample-btn" class="pill-btn accent-pill" type="button">
+              Test corpus clip
+            </button>
+          </div>
+        </div>
+
+        <!-- Playback & sample metadata -->
+        <div id="audio-meta-bar" class="audio-meta-bar hidden">
+          <audio id="audio-playback" controls></audio>
+          <div id="sample-meta-badge" class="sample-meta-badge hidden"></div>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden"></div>
+      </div>
+
+      <!-- Predictions Section -->
+      <section id="results-section" class="results-section hidden">
+        <div class="section-head">
+          <h2>CNN Predictions</h2>
+          <div id="signal-summary" class="signal-summary"></div>
+        </div>
+        <div id="predictions-grid" class="predictions-grid"></div>
+
+        <!-- Signal Visualizations -->
+        <div class="section-head" style="margin-top: 28px;">
+          <h2>Signal Analysis</h2>
+          <span class="muted">16 kHz mono · 3.0 s window · 64-band log-mel</span>
+        </div>
+
+        <div class="viz-grid">
+          <div class="viz-card">
+            <div class="viz-title">
+              <span>1 · Waveform &amp; pitch (F0)</span>
+              <span id="f0-badge" class="mini-badge">F0: -- Hz</span>
+            </div>
+            <canvas id="waveform-canvas" width="760" height="175"></canvas>
+          </div>
+
+          <div class="viz-card">
+            <div class="viz-title">
+              <span>2 · Log-Mel Spectrogram (64 × 301)</span>
+              <span id="spec-range-badge" class="mini-badge">dB</span>
+            </div>
+            <canvas id="mel-canvas" width="760" height="190"></canvas>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: RESULTS & ABOUT -->
+    <section id="tab-results" class="tab-panel">
+      <!-- Speaker-Independent & Cross-Dialect Results -->
+      <div class="hero-card">
+        <h1>Evaluation Results</h1>
+        <p id="eval-subtitle" class="subtitle">
+          Headline metric: <strong>Unweighted Average Recall (UAR)</strong> across 4 emotions (chance: 25.0%).
+          Trained on Brazilian Portuguese (emoUERJ, 4-fold Leave-Speakers-Out CV) and tested zero-shot on European Portuguese (EmoProsodyPort).
+        </p>
+
+        <div id="stats-table-container" class="table-wrap" style="margin-top: 18px;"></div>
+
+        <div class="tables-split">
+          <div id="per-class-recall-box" class="sub-card"></div>
+          <div id="cross-dialect-box" class="sub-card"></div>
+        </div>
+      </div>
+
+      <!-- Confusion Matrices -->
+      <div class="hero-card" style="margin-top: 20px;">
+        <div class="cm-header">
+          <div>
+            <h2>Confusion Matrices (Row-Normalised, %)</h2>
+            <p class="subtitle">Compare speaker-independent PT-BR validation with zero-shot PT-PT transfer.</p>
+          </div>
+          <div class="segmented-toggle" role="tablist">
+            <button class="seg-btn active" data-cm="ptbr" type="button">PT-BR (emoUERJ)</button>
+            <button class="seg-btn" data-cm="ptpt" type="button">PT-PT (Cross-Dialect)</button>
+          </div>
+        </div>
+        <div id="cm-grid" class="cm-grid"></div>
+      </div>
+
+      <!-- Compact Methodology -->
+      <div class="hero-card about-content" style="margin-top: 20px;">
+        <h2>About</h2>
+        <div class="about-grid">
+          <div class="about-block">
+            <h3>Speaker-Independent Split</h3>
+            <p>
+              Evaluated with <strong>4-fold Leave-2-Speakers-Out CV</strong> on emoUERJ (377 clips, 8 actors),
+              verified by <code>verify_no_speaker_leakage</code> so no actor appears in both train and validation.
+            </p>
+          </div>
+          <div class="about-block">
+            <h3>Audio Pipeline</h3>
+            <p>
+              Audio is resampled to <strong>16 kHz mono</strong>, fixed to <strong>3.0 s</strong>, and transformed into
+              a <strong>64 × 301</strong> log-mel spectrogram (25 ms window, 10 ms hop) regularised with SpecAugment and random time shifts.
+            </p>
+          </div>
+          <div class="about-block">
+            <h3>CNNs Only</h3>
+            <p>
+              <strong>Scratch CNN</strong> (4 conv blocks), <strong>ResNet-18</strong> (ImageNet transfer with <code>layer4</code> + FC fine-tuned),
+              and <strong>Dilated CNN</strong> (rates <code>1-2-4-8-16-32</code>, 1.27 s temporal context, no temporal pooling).
+            </p>
+          </div>
+          <div class="about-block">
+            <h3>Cross-Dialect Generalisation</h3>
+            <p>
+              Zero-shot tested on <strong>EmoProsodyPort</strong> (European Portuguese, 228 shared-emotion clips:
+              122 real sentences &amp; 106 pseudosentences, Castro &amp; Lima 2010).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
