@@ -1,30 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>Voice Emotion Lab</title>
-  <link rel="stylesheet" href="/static/styles.css?v=4" />
+  <script>
+    try {
+      const t = localStorage.getItem("vel-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/static/styles.css?v=6" />
 </head>
 <body>
-  <div class="bg-glow bg-glow-left"></div>
-  <div class="bg-glow bg-glow-right"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__noise"></div>
+  </div>
 
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>Voice Emotion Lab</span>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand__text">Voice Emotion Lab</span>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="demo" role="tab">Live Demo</button>
+        <button class="nav-tab" data-tab="results" role="tab">Results &amp; About</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle theme" title="Toggle light/dark mode">
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+        </button>
+      </div>
     </div>
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="demo" role="tab">Live Demo</button>
-      <button class="nav-tab" data-tab="results" role="tab">Results &amp; About</button>
-    </nav>
   </header>
 
   <main class="container">
     <!-- TAB 1: LIVE DEMO -->
     <section id="tab-demo" class="tab-panel active">
-      <div class="hero-card">
+      <div class="hero-card glass">
         <div class="hero-header">
           <div>
             <h1>Hear the emotion in a voice</h1>
@@ -63,7 +85,7 @@
               Upload audio
             </label>
             <input id="audio-upload" type="file" accept="audio/*" hidden />
-            <button id="sample-btn" class="pill-btn accent-pill" type="button">
+            <button id="sample-btn" class="pill-btn primary-pill" type="button">
               Test corpus clip
             </button>
           </div>
@@ -93,7 +115,7 @@
         </div>
 
         <div class="viz-grid">
-          <div class="viz-card">
+          <div class="viz-card glass">
             <div class="viz-title">
               <span>1 · Waveform &amp; pitch (F0)</span>
               <span id="f0-badge" class="mini-badge">F0: -- Hz</span>
@@ -101,7 +123,7 @@
             <canvas id="waveform-canvas" width="760" height="175"></canvas>
           </div>
 
-          <div class="viz-card">
+          <div class="viz-card glass">
             <div class="viz-title">
               <span>2 · Log-Mel Spectrogram (64 × 301)</span>
               <span id="spec-range-badge" class="mini-badge">dB</span>
@@ -115,7 +137,7 @@
     <!-- TAB 2: RESULTS & ABOUT -->
     <section id="tab-results" class="tab-panel">
       <!-- Speaker-Independent & Cross-Dialect Results -->
-      <div class="hero-card">
+      <div class="hero-card glass">
         <h1>Evaluation Results</h1>
         <p id="eval-subtitle" class="subtitle">
           Headline metric: <strong>Unweighted Average Recall (UAR)</strong> across 4 emotions (chance: 25.0%).
@@ -131,7 +153,7 @@
       </div>
 
       <!-- Confusion Matrices -->
-      <div class="hero-card" style="margin-top: 20px;">
+      <div class="hero-card glass" style="margin-top: 20px;">
         <div class="cm-header">
           <div>
             <h2>Confusion Matrices (Row-Normalised, %)</h2>
@@ -146,7 +168,7 @@
       </div>
 
       <!-- Compact Methodology -->
-      <div class="hero-card about-content" style="margin-top: 20px;">
+      <div class="hero-card glass about-content" style="margin-top: 20px;">
         <h2>About</h2>
         <div class="about-grid">
           <div class="about-block">
@@ -182,6 +204,6 @@
     </section>
   </main>
 
-  <script src="/static/app.js?v=4"></script>
+  <script src="/static/app.js?v=6"></script>
 </body>
 </html>

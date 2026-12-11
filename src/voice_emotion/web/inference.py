@@ -211,7 +211,8 @@ class EmotionInferenceEngine:
             if emotion and emotion in set(pool["emotion"]):
                 pool = pool[pool["emotion"] == emotion]
             row = pool.iloc[random.randrange(len(pool))]
-            path = Path(str(row["path"]))
+            raw_path = Path(str(row["path"]))
+            path = raw_path if raw_path.is_absolute() else (PROJECT_ROOT / raw_path)
             if path.exists():
                 emo = str(row["emotion"])
                 return {

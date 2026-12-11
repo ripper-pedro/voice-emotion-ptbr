@@ -1,4 +1,4 @@
-/* Voice Emotion Lab — Live PCM WAV Recorder, Scrolling Spectrogram & CNN UI */
+/* Voice Emotion Lab — RipperBlog Monochrome Edition */
 
 const state = {
   metricsData: null,
@@ -61,6 +61,16 @@ function showError(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
 }
+
+/* ==================== Theme Toggle (RipperBlog style) ==================== */
+$("theme-toggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("vel-theme", next);
+  } catch (e) {}
+});
 
 /* ==================== Navigation Tabs ==================== */
 document.querySelectorAll(".nav-tab").forEach((btn) => {
@@ -196,7 +206,7 @@ async function startRecording() {
 
     const canvas = $("live-spectrogram");
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#02040a";
+    ctx.fillStyle = "#07090e";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     $("live-overlay").classList.add("hidden");
@@ -343,17 +353,17 @@ function drawWaveformAndF0(wf, f0) {
   const ctx = canvas.getContext("2d");
   const w = canvas.width;
   const h = canvas.height;
-  ctx.fillStyle = "#02050d";
+  ctx.fillStyle = "#07090e";
   ctx.fillRect(0, 0, w, h);
 
-  ctx.strokeStyle = "rgba(148,163,184,0.2)";
+  ctx.strokeStyle = "rgba(255,255,255,0.1)";
   ctx.beginPath();
   ctx.moveTo(0, h / 2);
   ctx.lineTo(w, h / 2);
   ctx.stroke();
 
   const amps = wf.amplitudes || [];
-  ctx.strokeStyle = "#64748b";
+  ctx.strokeStyle = "rgba(161,161,170,0.68)";
   ctx.lineWidth = 1.2;
   ctx.beginPath();
   for (let i = 0; i < amps.length; i++) {
@@ -365,7 +375,7 @@ function drawWaveformAndF0(wf, f0) {
   ctx.stroke();
 
   const f0Vals = f0?.f0_hz || [];
-  ctx.strokeStyle = "#f97316";
+  ctx.strokeStyle = "#fafafa";
   ctx.lineWidth = 2.2;
   let drawing = false;
   ctx.beginPath();
@@ -436,7 +446,6 @@ function renderResultsTab(metrics) {
   const cross = metrics.cross_dialect;
   const hasCross = Boolean(cross && cross.models);
 
-  // Order models by in-domain OOF UAR descending so the winner stands out immediately
   const entries = Object.entries(metrics.models).sort(
     (a, b) => b[1].oof_metrics.uar_pct - a[1].oof_metrics.uar_pct
   );
@@ -470,15 +479,11 @@ function renderResultsTab(metrics) {
     </table>
   `;
 
-  // Per-class recall (PT-BR)
   const enNames = {
     anger: "Anger",
     happiness: "Happiness",
     sadness: "Sadness",
     neutral: "Neutral",
-    fear: "Fear",
-    disgust: "Disgust",
-    surprise: "Surprise",
   };
   const shortHeaders = {
     scratch_cnn: "Scratch",
@@ -503,7 +508,6 @@ function renderResultsTab(metrics) {
   recallHtml += "</tbody></table>";
   $("per-class-recall-box").innerHTML = recallHtml;
 
-  // Cross-dialect breakdown (Sentences vs. Pseudosentences)
   if (hasCross) {
     let crossHtml = "<h3>Cross-Dialect Breakdown · PT-BR → PT-PT</h3><table><thead><tr><th>Model</th><th>Overall</th><th>Sentences</th><th>Pseudo</th></tr></thead><tbody>";
     entries.forEach(([key, info]) => {
